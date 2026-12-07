@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>LG Remote</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#0e121a;--panel:#181f2b;--panel2:#242e3d;--line:#344154;--text:#f4f6fb;--muted:#9eacc0;--blue:#78aaff;--blue2:#355e96;--red:#ef7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#263a59 0,transparent 48%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:500px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 15px calc(90px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 17px}.brand{font-size:22px;font-weight:800;letter-spacing:-.5px}.sub{font-size:11px;color:var(--muted);margin-top:3px}.pill{font-size:11px;padding:7px 10px;border:1px solid var(--line);border-radius:99px;color:#ffc875;background:#1b2029}
+.card{background:linear-gradient(145deg,#1b2431,#151b25);border:1px solid var(--line);border-radius:20px;padding:15px;margin-bottom:13px;box-shadow:0 12px 30px #0002}
+h2{font-size:14px;margin:0 0 12px;letter-spacing:.2px}.muted{color:var(--muted)}.small{font-size:11px;line-height:1.45;color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center}input{width:100%;min-width:0;background:#0e141e;border:1px solid #39475c;border-radius:12px;padding:12px;color:white;font:inherit;outline:none}input:focus{border-color:var(--blue)}
+button{font:600 13px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--text);background:#293546;border:1px solid #3a485d;border-radius:13px;padding:12px 9px;min-height:45px;cursor:pointer;touch-action:manipulation;user-select:none}
+button:active{transform:scale(.97);filter:brightness(1.18)}button.primary{background:var(--blue);border-color:var(--blue);color:#101827}button.danger{color:#ffaaaa}button.wide{flex:1}
+.topgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.topgrid button{display:flex;align-items:center;justify-content:center;gap:7px;flex-direction:column;min-height:68px}.ico{font-size:19px;line-height:1}
+.navpad{width:min(270px,80vw);aspect-ratio:1;border-radius:50%;margin:14px auto 12px;background:radial-gradient(circle,#273449 0 36%,#1e2939 37% 69%,#2d3b50 70%);border:1px solid #52647e;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:4px;padding:13px;box-shadow:inset 0 2px 14px #0005,0 10px 25px #0003}
+.navpad button{border:0;background:transparent;border-radius:50%;font-size:24px;min-height:0;padding:0}.navpad .ok{background:#456fa9;border:2px solid #83b5ff;font-size:14px;box-shadow:0 3px 12px #0006}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.controlbtn{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:58px}.controlbtn b{font-size:17px}.controlbtn span{font-size:10px;color:#c1ccdc}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.section-title h2{margin:0}
+.tabbar{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#10151feF;border-top:1px solid #303b4d;backdrop-filter:blur(18px);display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:500px;margin:auto}
+.tabbar button{background:transparent;border:0;color:#9eacc0;min-height:52px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;font-size:10px}.tabbar button.active{background:#26364d;color:#fff;border-radius:13px}.tabbar .ti{font-size:19px}
+.view{display:none}.view.active{display:block}
+.touch{height:260px;border:1px solid #50627b;border-radius:20px;background:linear-gradient(145deg,#222f42,#131b27);display:flex;align-items:center;justify-content:center;text-align:center;touch-action:none;user-select:none;color:#b8c5d8}
+.keyboard{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:12px}.keyboard button{padding:0;min-height:39px;border-radius:8px;font-size:12px}.keyboard .span2{grid-column:span 2}.keyboard .span4{grid-column:span 4}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.app{min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:#232e3e}.app .emoji{font-size:27px}.app span:last-child{font-size:11px}
+.transport{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.note{border-left:3px solid #648fc9;padding:8px 10px;background:#182334;border-radius:0 10px 10px 0;margin:12px 0 0}
+.toast{position:fixed;z-index:10;left:50%;bottom:90px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#e7eefc;color:#152033;border-radius:12px;padding:11px 14px;font-size:12px;box-shadow:0 8px 24px #0007;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;font-size:10px;color:#728198;padding:8px}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="brand">LG Remote</div><div class="sub">Controle da sua LG 49LJ5550</div></div><div class="pill" id="status">● Offline</div></header>
+<section class="card">
+<h2>Conexão com a televisão</h2>
+<div class="row"><input id="ip" inputmode="decimal" placeholder="IP da TV (ex.: 192.168.0.105)" aria-label="IP da TV"><button class="primary" id="connect">Conectar</button></div>
+<p class="small">A conexão real será ativada após validar o protocolo e o pareamento do seu firmware. O primeiro pareamento pode pedir confirmação na TV.</p>
+</section>
+
+<section class="view active" id="remote">
+<div class="card">
+<div class="section-title"><h2>Atalhos principais</h2><span class="small">TV / webOS</span></div>
+<div class="topgrid">
+<button data-cmd="power"><b class="ico" style="color:#ff8989">⏻</b><span>Power</span></button>
+<button data-cmd="home"><b class="ico">⌂</b><span>Home</span></button>
+<button data-cmd="apps"><b class="ico">▦</b><span>Apps</span></button>
+<button data-cmd="source"><b class="ico">▣</b><span>Source / Input</span></button>
+<button data-cmd="menu"><b class="ico">☰</b><span>Menu</span></button>
+<button data-cmd="settings"><b class="ico">⚙</b><span>Settings</span></button>
+</div>
+</div>
+<div class="card">
+<div class="section-title"><h2>Navegação</h2><span class="small">Direcional</span></div>
+<div class="navpad">
+<span></span><button data-cmd="up">▲</button><span></span>
+<button data-cmd="left">◀</button><button class="ok" data-cmd="enter">OK</button><button data-cmd="right">▶</button>
+<span></span><button data-cmd="down">▼</button><span></span>
+</div>
+<div class="grid3">
+<button class="controlbtn" data-cmd="back"><b>↶</b><span>BACK</span></button>
+<button class="controlbtn" data-cmd="exit"><b>✕</b><span>EXIT</span></button>
+<button class="controlbtn" data-cmd="list"><b>☷</b><span>LIST</span></button>
+</div>
+</div>
+<div class="card">
+<h2>Volume e canais</h2>
+<div class="grid4">
+<button class="controlbtn" data-cmd="volup"><b>＋</b><span>VOL +</span></button>
+<button class="controlbtn" data-cmd="mute"><b>◖</b><span>MUTE</span></button>
+<button class="controlbtn" data-cmd="voldown"><b>－</b><span>VOL −</span></button>
+<button class="controlbtn" data-cmd="info"><b>ⓘ</b><span>INFO</span></button>
+<button class="controlbtn" data-cmd="chup"><b>＋</b><span>CH +</span></button>
+<button class="controlbtn" data-cmd="guide"><b>▤</b><span>GUIDE</span></button>
+<button class="controlbtn" data-cmd="chdown"><b>－</b><span>CH −</span></button>
+<button class="controlbtn" data-cmd="rec"><b>●</b><span>REC*</span></button>
+</div>
+<p class="small">*REC, Guide, Info, List e alguns atalhos dependem da entrada, região e suporte do aparelho.</p>
+</div>
+<div class="card">
+<h2>Reprodução</h2>
+<div class="transport">
+<button data-cmd="rewind">⏪</button><button data-cmd="play">▶</button><button data-cmd="pause">Ⅱ</button><button data-cmd="stop">■</button><button data-cmd="forward">⏩</button>
+</div>
+</div>
+</section>
+
+<section class="view" id="touch">
+<div class="card"><h2>Touchpad</h2><div class="touch" id="toucharea"><div><div style="font-size:30px">✥</div><b>Área de gestos</b><p class="small">Deslize para navegar<br>Toque para selecionar<br>Dois dedos: gesto reservado</p></div></div><div class="grid3" style="margin-top:10px"><button data-cmd="back">↶ Voltar</button><button data-cmd="enter">OK</button><button data-cmd="home">⌂ Home</button></div><p class="note small">O touchpad está preparado visualmente; o movimento do ponteiro depende do protocolo de controle disponível no firmware.</p></div>
+</section>
+
+<section class="view" id="keyboard">
+<div class="card"><h2>Teclado virtual</h2><input id="typed" placeholder="Digite para pesquisar na TV…" autocomplete="off"><div class="row" style="margin-top:9px"><button class="primary wide" id="sendtext">Enviar texto</button><button id="del">⌫</button><button id="clear">Limpar</button></div>
+<div class="keyboard" id="keys"></div><p class="small">O envio de texto será conectado após confirmar a API de entrada de texto suportada pela TV.</p></div>
+</section>
+
+<section class="view" id="apps">
+<div class="card"><div class="section-title"><h2>Central de aplicativos</h2><button id="refresh">↻ Atualizar</button></div><div class="apps">
+<button class="app" data-app="YouTube"><span class="emoji">▶️</span><span>YouTube</span></button>
+<button class="app" data-app="Netflix"><span class="emoji">🎬</span><span>Netflix</span></button>
+<button class="app" data-app="Prime Video"><span class="emoji">📺</span><span>Prime Video</span></button>
+<button class="app" data-app="Disney+"><span class="emoji">✨</span><span>Disney+</span></button>
+<button class="app" data-app="Navegador"><span class="emoji">🌐</span><span>Navegador</span></button>
+<button class="app" data-app="TV ao vivo"><span class="emoji">📡</span><span>TV ao vivo</span></button>
+</div><p class="note small">Atalhos ilustrativos. A versão conectada buscará os aplicativos realmente instalados na televisão.</p></div>
+</section>
+<footer>LG Remote · Interface inicial · Comandos reais ainda não conectados</footer>
+</main>
+<nav class="tabbar">
+<button class="active" data-tab="remote"><span class="ti">⌘</span>Controle</button>
+<button data-tab="touch"><span class="ti">✥</span>Touchpad</button>
+<button data-tab="keyboard"><span class="ti">⌨</span>Teclado</button>
+<button data-tab="apps"><span class="ti">▦</span>Apps</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);let tmr;
+function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(tmr);tmr=setTimeout(()=>el.classList.remove('show'),2400)}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
+$('#connect').onclick=()=>{if(!$('#ip').value.trim())return toast('Digite o IP da televisão.');toast('IP salvo nesta tela. A conexão webOS será integrada após o teste de protocolo.')};
+document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>toast('Comando '+b.dataset.cmd+' preparado; conexão com a TV pendente.')));
+document.querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>toast('Atalho '+b.dataset.app+' preparado; aguardando catálogo real da TV.')));
+$('#refresh').onclick=()=>toast('A lista real será consultada quando a TV estiver conectada.');
+$('#sendtext').onclick=()=>toast($('#typed').value.trim()?'Texto preparado; envio pendente da conexão.':'Digite um texto primeiro.');
+$('#del').onclick=()=>$('#typed').value=$('#typed').value.slice(0,-1);
+$('#clear').onclick=()=>$('#typed').value='';
+const keys='1234567890qwertyuiopasdfghjklzxcvbnm'.split('');
+keys.forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>$('#typed').value+=$('#typed').value? k:k;$('#keys').appendChild(b)});
+let active=false,last=null;const area=$('#toucharea');
+area.addEventListener('pointerdown',e=>{active=true;last={x:e.clientX,y:e.clientY};area.setPointerCapture(e.pointerId)});
+area.addEventListener('pointermove',e=>{if(active){last={x:e.clientX,y:e.clientY}}});
+area.addEventListener('pointerup',()=>{active=false;last=null;toast('Gesto recebido; controle do ponteiro ainda pendente.')});
+</script>
+</body></html>
